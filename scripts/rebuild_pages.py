@@ -115,7 +115,7 @@ PAGE_CONFIGS = {
         'output_file': 'people-news.html',
         'title': '时政观点',
         'icon': 'globe',
-        'description': '人民网观点频道 - 权威声音，每日更新',
+        'description': '人民网观点频道、浙江宣传、《求是》杂志 - 权威声音，每日更新',
         'theme_color': '#c8102e',
         'theme_color_secondary': '#8b0000',
         'update_schedule': '每日更新',

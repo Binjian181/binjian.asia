@@ -4,7 +4,7 @@
 新闻爬虫脚本 - 爬取科技资讯和时政观点并存入 data/articles.jsonl
 数据源：
   - 科技资讯：少数派、36氪、澎湃新闻科技频道
-  - 时政观点：人民网观点频道
+  - 时政观点：人民网观点频道、浙江宣传、《求是》杂志
 定时任务：GitHub Actions .github/workflows/fetch.yml，每 3 小时一次
 """
 
@@ -618,6 +618,147 @@ def fetch_zjxc():
     return articles
 
 
+# 求是杂志过刊目录：年目录 → 当年期刊列表 → 单期文章列表
+QS_CATALOG_URL = "https://www.qstheory.cn/qs/mulu.htm"
+QS_MAX_ISSUES = 2  # 每次抓最新两期，URL 去重保证不重复入库
+
+
+def _qs_get_soup(url, headers):
+    response = requests.get(url, headers=headers, timeout=20, verify=False)
+    response.raise_for_status()
+    return BeautifulSoup(response.content.decode('UTF-8', errors='replace'), "html.parser")
+
+
+def get_qstheory_detail(url, headers):
+    """从求是详情页获取摘要、发布时间和作者。
+
+    正文在 #detailContent：第 1 段为标题，第 2 段若是短句则为作者，
+    发布时间在 span.pubtime（如 2026-12-01 09:00:00）。
+    """
+    summary = ""
+    time_str = ""
+    author = ""
+
+    try:
+        soup = _qs_get_soup(url, headers)
+
+        pub_elem = soup.select_one('span.pubtime')
+        raw_time = pub_elem.get_text(strip=True) if pub_elem else ''
+        if not raw_time:
+            meta = soup.find('meta', attrs={'name': 'publishdate'})
+            raw_time = meta.get('content', '') if meta else ''
+        m = re.match(r'(\d{4})-(\d{2})-(\d{2})(?:\s+(\d{2}:\d{2}))?', raw_time)
+        if m:
+            year, month, day, hm = m.groups()
+            time_str = f"{year}年{month}月{day}日" + (f" {hm}" if hm else '')
+
+        content_elem = soup.select_one('#detailContent')
+        if not content_elem:
+            return summary, time_str, author
+
+        ps = [p.get_text(strip=True) for p in content_elem.find_all('p')]
+        if len(ps) > 1 and 0 < len(ps[1]) <= 30 and not ps[1].endswith('。'):
+            author = ps[1]
+
+        paragraphs = []
+        for text in ps[2:]:
+            if len(text) > 50 and not any(k in text for k in [
+                '版权所有', '举报', '分享到', '责编', '二维码', '扫一扫'
+            ]):
+                paragraphs.append(text)
+                if len(paragraphs) >= 2:
+                    break
+
+        if paragraphs:
+            summary = ' '.join(paragraphs)
+            if len(summary) > 200:
+                summary = summary[:200] + '...'
+
+        return summary, time_str, author
+
+    except Exception as e:
+        print(f"获取求是摘要失败：{url} - {e}")
+        return summary, time_str, author
+
+
+def fetch_qstheory():
+    """爬取求是杂志文章（最新年份 → 最新几期 → 文章列表）"""
+    articles = []
+
+    try:
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        }
+        seen = store.load_seen_urls()
+
+        # 年目录：取最新年份
+        soup = _qs_get_soup(QS_CATALOG_URL, headers)
+        years = {}
+        for link in soup.select('.booktitle a[href]'):
+            m = re.match(r'(\d{4})年', link.get_text(strip=True))
+            if m:
+                years[int(m.group(1))] = urljoin(QS_CATALOG_URL, link['href'])
+        if not years:
+            print("求是年目录解析失败：未找到年份链接")
+            return articles
+        year_url = years[max(years)]
+
+        # 当年期刊列表：按期号倒序取最新几期
+        time.sleep(0.5)
+        soup = _qs_get_soup(year_url, headers)
+        issues = {}
+        for link in soup.find_all('a', href=True):
+            m = re.search(r'《求是》(\d{4})年第(\d+)期', link.get_text(strip=True))
+            if m:
+                issues[(int(m.group(1)), int(m.group(2)))] = urljoin(year_url, link['href'])
+
+        for key in sorted(issues, reverse=True)[:QS_MAX_ISSUES]:
+            time.sleep(0.5)
+            soup = _qs_get_soup(issues[key], headers)
+            content_elem = soup.select_one('#detailContent')
+            if not content_elem:
+                continue
+
+            for link in content_elem.find_all('a', href=True):
+                href = link.get('href', '')
+                if not href.endswith('/c.html'):
+                    continue
+                title = link.get_text(strip=True)
+                if len(title) < 4:
+                    continue
+                url = urljoin(issues[key], href)
+                if url in seen:
+                    continue
+                seen.add(url)
+
+                summary, time_str, author = get_qstheory_detail(url, headers)
+
+                articles.append({
+                    "title": title,
+                    "summary": summary,
+                    "url": url,
+                    "source": "求是",
+                    "time": time_str,
+                    "score": 85,
+                    "author": author,
+                    "like_count": 0,
+                    "comment_count": 0
+                })
+                time.sleep(0.3)
+
+                if len(articles) >= MAX_ARTICLES_PER_SOURCE:
+                    break
+            if len(articles) >= MAX_ARTICLES_PER_SOURCE:
+                break
+
+    except Exception as e:
+        print(f"爬取求是失败：{e}")
+
+    print(f"✅ 爬取到 {len(articles)} 篇求是文章")
+    return articles
+
+
 def main():
     print("=" * 60)
     print(f"🕒 开始时间：{datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
@@ -651,7 +792,10 @@ def main():
     time.sleep(1)
     
     zjxc_articles = fetch_zjxc()
-    people_articles = people_articles + zjxc_articles
+    time.sleep(1)
+
+    qs_articles = fetch_qstheory()
+    people_articles = people_articles + zjxc_articles + qs_articles
     print(f"📊 时政观点共计：{len(people_articles)} 篇")
     
     # 保存到数据库

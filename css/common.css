@@ -907,6 +907,12 @@ a {
     color: #f3ecdd;
 }
 
+/* 求是 · 绛红（深绛印泥色），比朱砂更暗更偏紫，党刊理论气质 */
+.source-求是 {
+    background-color: #7a2f3a;
+    color: #f3ecdd;
+}
+
 .source-original {
     background-color: var(--seal-soft);
     color: var(--seal);
@@ -947,6 +953,12 @@ a {
 
 [data-theme="dark"] .source-浙江宣传 {
     background-color: #9c7189;
+    color: #16130d;
+}
+
+[data-theme="dark"] .source-求是 {
+    /* 由 #a34a58 提亮：墨字对比 3.25 → 5.12，达到 4.5:1 底线 */
+    background-color: #cf6673;
     color: #16130d;
 }
 
