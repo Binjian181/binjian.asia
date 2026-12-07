@@ -141,6 +141,9 @@ generator = Environment(loader=FileSystemLoader(CONFIG['templates_dir']), autoes
 # 科技页来源筛选的排列顺序（不在列表里的来源排在后面）
 TECH_SOURCE_ORDER = ['少数派', '36 氪', '澎湃', '科技爱好者周刊', 'HelloGitHub']
 
+# 时政页来源筛选的排列顺序（键为数据里的原始来源名）
+PEOPLE_SOURCE_ORDER = ['人民网', '求是', '浙江宣传']
+
 # 科技资讯页面（tech 与 weekly 合并展示；weekly 为 HelloGitHub 月刊和科技爱好者周刊）
 # 全部按发布时间倒序，周刊不再单独置顶
 tech_pool = [a for a in ALL_ARTICLES
@@ -184,6 +187,7 @@ for item in people_articles:
 template = generator.get_template('news_page.html')
 html = template.render(
     articles=people_articles,
+    source_order=PEOPLE_SOURCE_ORDER,
     page_title=PAGE_CONFIGS['people']['title'],
     page_description=PAGE_CONFIGS['people']['description'],
     page_type=PAGE_CONFIGS['people']['page_type'],
