@@ -3,9 +3,8 @@
 
 {% block content %}
 {# 来源显示名：仅影响展示与筛选键，数据库原值不动。键为去掉空格的规范名 #}
-{% set source_labels = {'36氪': '36 氪', '浙江宣传': '浙宣'} %}
-{% set pinned_items = pinned if pinned is defined and pinned else [] %}
-{% set all_cards = pinned_items + articles %}
+{% set source_labels = {'36氪': '36氪', '科技爱好者周刊': '科技爱好者', '浙江宣传': '浙宣'} %}
+{% set all_cards = articles %}
 
 {% macro article_card(article) %}
 <a href="{{ article.url }}" rel="noopener noreferrer" class="article-link" data-source="{{ article.source | replace(' ', '') }}">
@@ -47,6 +46,9 @@
     </header>
 
     {% set source_list = all_cards | map(attribute='source') | reject('none') | unique | list %}
+    {% if source_order is defined %}
+    {% set source_list = source_order | select('in', source_list) | list + (source_list | reject('in', source_order) | list) %}
+    {% endif %}
     {% if source_list | length > 1 %}
     <div class="source-filter" id="sourceFilter" role="group" aria-label="按来源筛选">
         <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
@@ -125,17 +127,6 @@
         });
     });
     </script>
-    {% endif %}
-
-    {% if pinned_items %}
-    <section class="pinned-section">
-        <h2 class="pinned-heading">精选周刊</h2>
-        <div class="article-list">
-            {% for article in pinned_items %}
-            {{ article_card(article) }}
-            {% endfor %}
-        </div>
-    </section>
     {% endif %}
 
     <div class="article-list">
