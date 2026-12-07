@@ -774,29 +774,6 @@ a {
     gap: 18px;
 }
 
-/* 科技页置顶周刊：与下方信息流用界栏短线分隔 */
-.pinned-section {
-    margin-bottom: 34px;
-}
-
-.pinned-heading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    color: var(--muted-text);
-}
-
-.pinned-heading::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border-color);
-}
-
 .article-link {
     text-decoration: none;
     color: inherit;
