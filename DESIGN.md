@@ -198,8 +198,9 @@ crawler-regenerated) is restyled inline to match.
 
 - Brand name (2026-12-14 · 「彬见」): the site is renamed from "Binjian" to **彬见**, tagline
   「彬彬之见，洞察时事，聚焦时政科技，解析时代态势」. That phrase is now the homepage masthead
-  tagline, `<title>` / og:title / meta description, and the footer-scale brand mark (`brand-name`,
-  `h1`). Author identity is deliberately unchanged: 张彬健 / Binjian remains the person in
+  tagline and meta description; the document `<title>` / og:title carry only the bare name 彬见
+  (no "— tagline" suffix). The footer-scale brand mark (`brand-name`, `h1`) also reads 彬见.
+  Author identity is deliberately unchanged: 张彬健 / Binjian remains the person in
   `meta name="author"`, `article:author`, and the JSON-LD `Person` (name 张彬健, alternateName
   彬健, nickname Binjian) — brand ≠ person. 原创 byline (`author` field) now reads 彬见; the 3
   existing original records were migrated in `articles.jsonl`. The archive's 263 daily pages and
