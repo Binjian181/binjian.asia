@@ -185,3 +185,13 @@ crawler-regenerated) is restyled inline to match.
   four boards fit a phone viewport; sidebar no longer stretches full height
   (`align-items: flex-start`). 琥珀 card ground darkened `#b07a2a → #8a5f1c` to restore 5.62:1
   white-on-amber. Cache bumped to `?v=20261125b`.
+
+- Brand (2026-12-14 · 印章 logo): the homepage masthead seal and the browser favicon were unified
+  into one mark — a vector 小篆「彬」stamp `logo.svg` (朱砂红 `#b1342b` ground, 纸白 `#f4ecdd`
+  strokes; two 木 trees with upper/lower three-prong forks plus the three 彡 strokes at right,
+  hand-authored as rounded-stroke paths from a seal-script reference). The seal colour is **fixed
+  朱砂**, deliberately not tied to `--seal` (which turns 石青 in 青笺), since a brand stamp should
+  not drift with the paper palette or dark mode. `.home-seal` now renders the SVG instead of a CSS
+  box around a serif character; favicon switched from the off-brand blue “Bj” PNG to `logo.svg`
+  (SVG, modern browsers) with `icons.png` re-rendered at 256 as the PNG fallback for the 258
+  pre-generated detail pages that still reference it. Cache bumped to `?v=20261214`.

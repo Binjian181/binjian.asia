@@ -11,9 +11,10 @@
     <meta property="og:locale" content="zh_CN">
     <link rel="canonical" href="https://binjian.asia{{ canonical_path | default('') }}">
     <title>{{ page_title }}</title>
-    <link rel="icon" href="/icons.png" type="image/png">
+    <link rel="icon" href="/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="/icons.png" type="image/png" sizes="any">
     <script>/* theme-boot */try{var d=document.documentElement,t=localStorage.getItem('theme'),p=localStorage.getItem('palette');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(p&&['xuanzhi','qingjian','songyan','piaoxiang','sujian'].indexOf(p)>-1)d.setAttribute('data-palette',p);}catch(e){}</script>
-    <link rel="stylesheet" href="/css/common.css?v=20261207">
+    <link rel="stylesheet" href="/css/common.css?v=20261214">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -49,7 +50,7 @@
         {% block content %}{% endblock %}
     </div>
 
-    <script src="/js/common.js?v=20261207"></script>
+    <script src="/js/common.js?v=20261214"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

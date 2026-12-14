@@ -52,7 +52,8 @@
 ```
 binjian.asia/
 ├── index.html                  # 首页（手工维护）
-├── profile.png / icons.png     # 头像与图标
+├── logo.svg / icons.png        # 印章 logo（朱砂红底 + 小篆「彬」）与 PNG 图标
+├── profile.png                 # 头像
 ├── css/ js/                    # 静态资源
 ├── templates/                  # Jinja2 模板
 ├── daily/                      # 时评精读页 + list.json（跟踪在 main）
