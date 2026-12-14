@@ -126,7 +126,7 @@ PAGE_CONFIGS = {
         'output_file': 'articles.html',
         'title': '原创文章',
         'icon': 'file-text',
-        'description': 'Binjian 原创文章 - 分享效率工具、知识管理、AI应用与生活感悟',
+        'description': '彬见 原创文章 - 分享效率工具、知识管理、AI应用与生活感悟',
         'theme_color': '#16a34a',
         'theme_color_secondary': '#047857',
         'update_schedule': '不定期更新',

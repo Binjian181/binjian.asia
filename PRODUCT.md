@@ -39,6 +39,7 @@ The daily hand-curated "精读" deep-read is the distinct edge — human selecti
 
 - Personal, non-commercial tone and spirit must be preserved (license: 个人学习使用).
 - Author identity assets exist and should be kept as identity: name 张彬健 / Binjian, `profile.png`, `icons.png`, `icons.svg`. Do not drop or invent identity.
+- **Site brand name is 「彬见」** (renamed 2026-12-14; previously "Binjian"), tagline 「彬彬之见，洞察时事，聚焦时政科技，解析时代态势」. The person behind the site remains 张彬健 / Binjian — brand name and author identity are distinct and both must be preserved.
 - Visual direction is NOT constrained: free to redesign (user-stated, 2026-08-28). The incumbent dark/light, responsive, and SEO behaviors are preserved as a quality floor, not as a style lock.
 - **Established visual world (2026-08-28):** "墨韵·朱印" — ink-and-paper Chinese editorial system (宣纸 ground, 墨 ink, single 朱砂/印泥红 accent, 宋体 reading face). Documented in `DESIGN.md`. Per-section gradient themes (the old indigo/purple/orange/pink) were replaced and must not return; design edits stay in `templates/` + `css/common.css` + `process_original_articles.py`'s `ARTICLE_TEMPLATE`.
 
@@ -48,7 +49,7 @@ The daily hand-curated "精读" deep-read is the distinct edge — human selecti
 - `templates/` (base.html, news_page.html, daily.html, daily_detail.html, articles_page.html, discussion_page.html).
 - `css/common.css`, `js/common.js`.
 - Crawler scripts in `/home/ubuntu/` (fetch_news.py, process_original_articles.py, rebuild_pages.py, daily_people_article_push_v3.py, batch_generate_daily.py, fix_daily_lead_paragraphs.py).
-- Author: 张彬健 (Binjian). Site: https://binjian.asia.
+- Author: 张彬健 (Binjian). Site: https://binjian.asia (site name 「彬见」).
 - Absent: no `DESIGN.md` yet (incumbent visual system is undocumented); no `PRODUCT.md` before this file.
 
 ## Product Principles

@@ -195,3 +195,14 @@ crawler-regenerated) is restyled inline to match.
   box around a serif character; favicon switched from the off-brand blue “Bj” PNG to `logo.svg`
   (SVG, modern browsers) with `icons.png` re-rendered at 256 as the PNG fallback for the 258
   pre-generated detail pages that still reference it. Cache bumped to `?v=20261214`.
+
+- Brand name (2026-12-14 · 「彬见」): the site is renamed from "Binjian" to **彬见**, tagline
+  「彬彬之见，洞察时事，聚焦时政科技，解析时代态势」. That phrase is now the homepage masthead
+  tagline, `<title>` / og:title / meta description, and the footer-scale brand mark (`brand-name`,
+  `h1`). Author identity is deliberately unchanged: 张彬健 / Binjian remains the person in
+  `meta name="author"`, `article:author`, and the JSON-LD `Person` (name 张彬健, alternateName
+  彬健, nickname Binjian) — brand ≠ person. 原创 byline (`author` field) now reads 彬见; the 3
+  existing original records were migrated in `articles.jsonl`. The archive's 263 daily pages and
+  3 original pages were updated by mechanical string replacement (meta descriptions, og:site_name,
+  article `<title>` suffix, one visible byline) — no CSS/JS change, so `?v=20261214` stands.
+  Section list pages now carry a ` - 彬见` title suffix via `base.html`.

@@ -36,16 +36,16 @@ ARTICLE_TEMPLATE = '''<!DOCTYPE html>
     <meta property="og:description" content="{description}">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="zh_CN">
-    <meta property="og:site_name" content="张彬健的个人主页">
+    <meta property="og:site_name" content="彬见">
     <meta property="article:author" content="张彬健">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{title}">
     <meta name="twitter:description" content="{description}">
     <link rel="canonical" href="https://binjian.asia{url}">
-    <title>{title} - 张彬健</title>
+    <title>{title} - 彬见</title>
     <link rel="icon" href="/icons.png" type="image/png">
     <script>/* theme-boot */try{var d=document.documentElement,t=localStorage.getItem('theme'),p=localStorage.getItem('palette');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(p&&['xuanzhi','qingjian','songyan','piaoxiang','sujian'].indexOf(p)>-1)d.setAttribute('data-palette',p);}catch(e){}</script>
-    <link rel="stylesheet" href="/css/common.css?v=20261214">
+    <link rel="stylesheet" href="/css/common.css?v=20261214b">
     <!-- JSON-LD 结构化数据 -->
     <script type="application/ld+json">
     {{
@@ -126,7 +126,7 @@ ARTICLE_TEMPLATE = '''<!DOCTYPE html>
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
     </button>
 
-    <script src="/js/common.js?v=20261214"></script>
+    <script src="/js/common.js?v=20261214b"></script>
     <script>
         // 回到顶部按钮
         const backToTop = document.getElementById('backToTop');
@@ -267,7 +267,7 @@ def save_to_db(title, summary, url, date):
             'url': url,
             'source': '原创',
             'publish_time': date,
-            'author': 'Binjian',
+            'author': '彬见',
             'like_count': 0,
             'comment_count': 0,
             'score': 100,  # 原创文章默认高分

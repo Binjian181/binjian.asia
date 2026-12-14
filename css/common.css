@@ -1242,10 +1242,15 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     margin-bottom: 4px;
 }
 
+.home-header > div {
+    min-width: 0;
+}
+
 .home-tagline {
     font-size: 14px;
     color: var(--muted-text);
     letter-spacing: 0.04em;
+    line-height: 1.7;
 }
 
 .sidebar-left {
