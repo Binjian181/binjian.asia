@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="彬">
+  <rect x="12" y="12" width="216" height="216" rx="20" fill="#b1342b"/>
+  <g fill="none" stroke="#f4ecdd" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 木（左） -->
+    <path d="M82 46 L82 194"/>
+    <path d="M81 106 C76 96 70 78 66 58"/>
+    <path d="M83 106 C88 96 94 78 98 58"/>
+    <path d="M81 134 C76 144 70 164 66 184"/>
+    <path d="M83 134 C88 144 94 164 98 184"/>
+    <!-- 木（右） -->
+    <path d="M136 46 L136 194"/>
+    <path d="M135 106 C130 96 124 78 120 58"/>
+    <path d="M137 106 C142 96 148 78 152 58"/>
+    <path d="M135 134 C130 144 124 164 120 184"/>
+    <path d="M137 134 C142 144 148 164 152 184"/>
+    <!-- 彡 -->
+    <path d="M184 58 C178 74 174 88 170 106"/>
+    <path d="M190 104 C184 122 179 138 174 160"/>
+    <path d="M183 144 C177 164 170 180 163 198"/>
+  </g>
+</svg>
