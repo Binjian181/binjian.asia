@@ -249,3 +249,10 @@ crawler-regenerated) is restyled inline to match.
   `localStorage.palette`) is removed; the 主题 popover now only offers 明暗（跟随系统 / 亮 / 暗）,
   and `theme-boot` restores only `data-theme`. Cache bumped to `?v=20261218b` across all pages,
   templates and `ARTICLE_TEMPLATE` via `scripts/add_cache_version.py`.
+
+- Refinement (2026-12-18 · 主页品牌繁体「彬見」与去掉「每日」印): the homepage masthead h1 and
+  mobile top-bar brand now render the brand wordmark as **彬見** (traditional 見) for a stronger
+  seal/classical feel; `<title>`, `og:title` and meta keywords keep simplified 彬见 for search.
+  The 朱印「每日」 chip on the 时评精读 board was removed (`.quick-card-mark` and its mobile rule
+  deleted), leaving the four board titles as plain serif names; the desc still reads
+  「人民时评 每日精读」. Cache bumped to `?v=20261218d`.

@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-VER = '20261218c'
+VER = '20261218d'
 WRITE = '--check' not in sys.argv
 
 BOOT = (

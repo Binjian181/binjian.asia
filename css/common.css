@@ -1420,22 +1420,6 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     color: var(--seal);
 }
 
-/* 朱印「每日」：只标在每日更新的时评精读栏 */
-.quick-card-mark {
-    display: inline-block;
-    vertical-align: 0.35em;
-    margin-left: 8px;
-    padding: 2px 6px 3px;
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: 0.14em;
-    background: var(--seal);
-    color: var(--on-seal);
-    border-radius: 3px;
-}
-
 .quick-card-desc {
     font-size: 14px;
     line-height: 1.8;
@@ -2236,13 +2220,6 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     .quick-card-title {
         font-size: 17px;
         margin-bottom: 2px;
-    }
-
-    .quick-card-mark {
-        vertical-align: 0.2em;
-        margin-left: 6px;
-        padding: 1px 5px 2px;
-        font-size: 10px;
     }
 
     .quick-card-desc {
