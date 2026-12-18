@@ -23,16 +23,16 @@ AI default.
 
 | Token | Light (宣纸) | Dark (夜色) | Role |
 |---|---|---|---|
-| `--bg-color` | `#f3ecdd` | `#16130d` | page ground |
-| `--text-color` | `#211c15` | `#ece1cf` | 墨 ink |
-| `--card-bg` | `#fbf6ea` | `#1f1a12` | panels / cards |
-| `--border-color` | `#e2d7c2` | `#342d20` | hairlines |
-| `--secondary-text` | `#6a5f4f` | `#b3a78e` | 淡墨 |
-| `--muted-text` | `#9c9080` | `#8a7e69` | captions / meta |
+| `--bg-color` | `#f2e2de` | `#1a1211` | page ground |
+| `--text-color` | `#211c15` | `#f0e1dd` | 墨 ink |
+| `--card-bg` | `#fcf7f5` | `#241917` | panels / cards |
+| `--border-color` | `#e4d0cb` | `#3c2825` | hairlines |
+| `--secondary-text` | `#6c5a54` | `#c2aaa4` | 淡墨 |
+| `--muted-text` | `#9d8a84` | `#97817c` | captions / meta |
 | `--seal` / `--accent-color` | `#b1342b` | `#d9543f` | 朱砂 accent (only saturated color) |
 | `--seal-soft` | `rgba(177,52,43,.10)` | `rgba(217,84,63,.16)` | 朱印 tint fields |
 | `--on-seal` | `#fff` (6.2:1) | `#16130d` (4.67:1) | foreground on solid 朱砂 surfaces |
-| `--rule` | `rgba(33,28,21,.14)` | `rgba(236,225,207,.16)` | 界栏 / 朱丝栏 hairline |
+| `--rule` | `rgba(35,27,24,.14)` | `rgba(240,225,221,.16)` | 界栏 / 朱丝栏 hairline |
 
 Gradients are removed everywhere; `--accent-gradient` is defined as a flat seal color only for
 backward-compat with inline `var(--accent-gradient)` usages, which now render solid.
@@ -46,7 +46,7 @@ backward-compat with inline `var(--accent-gradient)` usages, which now render so
 
 | `data-palette` | 名称 | 固定板块 | 亮色 纸 / 印 | 暗色 纸 / 印 | 气质 |
 |---|---|---|---|---|---|
-| `xuanzhi` | 宣纸·朱砂（红） | 时政观点 | `#f3ecdd` / `#b1342b` | `#16130d` / `#d9543f` | 原世界，暖纸朱批 |
+| `xuanzhi` | 宣纸·朱砂（红） | 时政观点 | `#f2e2de` / `#b1342b` | `#1a1211` / `#d9543f` | 原世界，绯纸朱批 |
 | `qingjian` | 青笺·石青（蓝） | 科技资讯 | `#e7edf0` / `#2c5c79` | `#0f151a` / `#7ba6c4` | 冷纸、清冷 |
 | `piaoxiang` | 缥缃·藤黄（黄） | 时评精读 | `#f1ead3` / `#836011` | `#16120a` / `#d1a54c` | 书帙装帧、温润 |
 | `songyan` | 松烟·墨绿（绿） | 原创文章 | `#ecefe8` / `#33523d` | `#111510` / `#86a98b` | 灰绿、沉静 |
@@ -227,6 +227,13 @@ crawler-regenerated) is restyled inline to match.
   broke the single-accent rule. Responsive: 4 columns ≥1200, 2×2 grid (horizontal 朱丝栏) below,
   compact horizontal rows ≤520; the mobile drawer keeps the 目录 label and pinned 主题. Cache
   bumped to `?v=20261218`.
+
+- Refinement (2026-12-18 · 时政纸色偏红): 时政观点原来的暖米色纸面 `#f3ecdd` 与 时评精读的缃黄
+  `#f1ead3` 过于接近。宣纸纸色重新染成柔绯 `#f2e2de`（卡面 `#fcf7f5`、界栏 `#e4d0cb`、淡墨
+  `#6c5a54`、落墨 `#9d8a84`；暗色相应改为 `#1a1211` / `#241917` / `#3c2825` 等红褐墨色），
+  与青笺的偏蓝、松烟的偏绿保持同等的低饱和辨识度；缥缃（时评精读）不变。对比度：亮色正文
+  13.46:1、次要文字 5.18:1、印面 6.18:1；暗色正文 14.51:1、次要文字 8.41:1、印面 4.67:1。
+  `:root` 默认令牌同步为这套宣纸色。缓存版本升至 `?v=20261218c`。
 
 - Refinement (2026-12-18 · 板块固定纸色): each section now owns a fixed paper palette — 时政观点
   宣纸·朱砂（红）、科技资讯 青笺·石青（蓝）、时评精读 缥缃·藤黄（黄）、原创文章 松烟·墨绿（绿），
