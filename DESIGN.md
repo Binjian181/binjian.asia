@@ -8,18 +8,29 @@
 ## World
 
 **墨韵·朱印** — an ink-and-paper Chinese editorial system drawn from 古籍 / 碑帖 / 印学
-(classical books, stone rubbings, seal art). A calm reading room, not a portal. The single
-committed accent is 朱砂 / 印泥红 (cinnabar vermilion); everything else is 宣纸 (paper) and 墨
-(ink). The material discipline is pulled from the world's saturated roots — 朱丝栏 column rules,
+(classical books, stone rubbings, seal art). A calm reading room, not a portal. Everything is
+纸 (paper) and 墨 (ink) with one committed saturated 印色 (seal) accent per palette — never a
+second accent or a gradient. Five low-saturation paper palettes share the same components and
+seal grammar, and are now **fixed per section** (访客只切换明暗，不选纸色):
+
+| 板块 | `data-palette` | 纸色气质 |
+|---|---|---|
+| 主页 / 其他 | `sujian` | 素笺·松墨（无彩） |
+| 时政观点 | `xuanzhi` | 宣纸·朱砂（绯红纸） |
+| 科技资讯 | `qingjian` | 青笺·石青（冷蓝纸） |
+| 时评精读 | `piaoxiang` | 缥缃·藤黄（暖黄纸） |
+| 原创文章 | `songyan` | 松烟·墨绿（灰绿纸） |
+
+The material discipline is pulled from the world's saturated roots — 朱丝栏 column rules,
 印章 seal chips, 句读 vermilion marks — so it is not the generic "cream + serif + terracotta"
 AI default.
 
-- **Mode:** Read (readers come to read curated 精读). Color strategy: **Restrained** (neutrals + one accent).
+- **Mode:** Read (readers come to read curated 精读). Color strategy: **Restrained** (neutrals + one accent per palette).
 - **Form:** replacement world, brief-pinned. The rolled catalog direction (seed `c0368a31`) was a
   whimsical physical metaphor unfit for a personal Chinese reading hub, so it was set aside on
   factual grounds per new-work; the user confirmed this direction.
 
-## Palette
+## Palette · 宣纸默认令牌（时政观点 / `:root` 回退）
 
 | Token | Light (宣纸) | Dark (夜色) | Role |
 |---|---|---|---|
@@ -105,9 +116,9 @@ indigo/purple/orange/pink gradient *themes* (a separate concern).
 ## Material discipline (the raises from 印学)
 
 - **朱批 top rule** — every `page-header` / hero panel carries a 3px `--seal` top border on a
-  宣纸 card (replaces the white-on-gradient banner).
-- **印章 active / badge** — `nav-btn.active` is a solid 朱砂 block (white text); the 精读
-  `is-today` card carries a 朱印 (`--seal`) "今日更新" badge.
+  纸面 card (replaces the white-on-gradient banner).
+- **印章 active / badge** — `nav-btn.active` is a solid 印色 (`--seal`) block with `--on-seal`
+  text; the 精读 `is-today` card carries a 朱印 "今日更新" badge.
 - **句读 / 朱批 block marks** — the 导语 (lead) and blockquotes carry a vermilion left rule
   (`--seal`); this is the one place a saturated side-rule is intentional (semantic emphasis, not
   card decoration). The impeccable detector's `side-tab` rule flags these; they are kept as a
@@ -123,15 +134,41 @@ indigo/purple/orange/pink gradient *themes* (a separate concern).
 
 ## Component language (cross-surface)
 
-Driven entirely by `css/common.css` tokens. Templates (`news_page`, `articles_page`,
+Driven entirely by `css/common.css` tokens. Each section sets its fixed `data-palette` on
+`<html>` (`base.html` maps `page_type` → palette; `daily.html`, `daily_detail.html` and
+`ARTICLE_TEMPLATE` pin their own; `index.html` is `sujian` with four `.quick-card` links each
+carrying its section's `data-palette`). Templates (`news_page`, `articles_page`,
 `daily`, `daily_detail`, `discussion_page`) and the crawler-generated article detail page
 (`process_original_articles.py` → `ARTICLE_TEMPLATE`) no longer set per-section `--accent-*`
-overrides or gradients; they inherit the unified world. `index.html` (standalone, not
-crawler-regenerated) is restyled inline to match.
+overrides or gradients; they inherit the unified world and their palette's paper/ink/seal
+tokens. Palette tokens are declared on `[data-palette=…]` and nested via descendant/self
+selectors so the homepage columns can show four palettes on one 素笺 sheet. `index.html`
+(standalone, not crawler-regenerated) is restyled inline to match.
+
+## Homepage (册页 layout)
+
+- Full-viewport 册页: `body` flex column (`min-height: 100vh`); `.sidebar-left` is a full-height
+  目录 rail (label at top, 主题 pinned above a bottom hairline); `.content-main` holds the masthead
+  and the four-board sheet.
+- Masthead 题签: 印章 logo `logo.svg` (fixed 朱砂) + serif wordmark **彬見** (traditional 見 on the
+  homepage h1 and mobile top-bar brand; `<title>` / og:title / meta keep simplified 彬见 for
+  search) + tagline 「彬彬之见，洞察时事，聚焦时政科技，解析时代态势」.
+- Four boards (`.quick-entry` / `.quick-card`) on one paper sheet with 朱丝栏 column rules
+  (`color-mix(in srgb, var(--seal) 28%, transparent)`); each card carries its section's
+  `data-palette`, so its paper ground, stroke icon, hover wash and rule tint come from that
+  palette while the shell remains 素笺. Titles are plain serif names (no 朱印「每日」 chip on
+  时评精读; its desc reads 「人民时评 每日精读」).
+- Hover/focus: column takes a seal-tinted wash, title turns seal, bottom-right arrow turns seal
+  and slides 4px. Responsive: 4 columns ≥1200px, 2×2 grid with horizontal 朱丝栏 below, compact
+  horizontal rows ≤520px; the mobile drawer keeps the 目录 label and pinned 主题.
 
 ## Preserved quality floor
 
-- Dark / light via `data-theme` on `<html>` + `localStorage` (`js/common.js` untouched).
+- Dark / light via `data-theme` on `<html>` + `localStorage.theme`; `js/common.js` only manages the
+  明暗 popover (`ThemeManager` / `ThemePanel`). Palette is fixed by `data-palette` and never stored.
+- Every `css/common.css` or `js/common.js` edit must bump `VER` in `scripts/add_cache_version.py`
+  and run it (current version `?v=20261218d`); it rewrites all pages/templates/`ARTICLE_TEMPLATE`
+  and injects the `theme-boot` inline script before the stylesheet.
 - Responsive layout + mobile menu + theme toggle IDs preserved.
 - SEO: JSON-LD Person/Article blocks kept in `daily.html`, `daily_detail.html`, `ARTICLE_TEMPLATE`.
 - Behavior: infinite scroll, random-jump (`#randomJumpBtn`), back-to-top (`#backToTop`/`#backToTopBtn`)
@@ -166,7 +203,7 @@ crawler-regenerated) is restyled inline to match.
   `?v=20260922` and were invisible to anyone who had already loaded that URL (nginx `expires 1y`,
   and `.article-source` has no base background, so a missing rule = an invisible chip). All 190
   pages + templates + `ARTICLE_TEMPLATE` now point at `?v=20260922b`;
-  **every `css/common.css` edit must bump the version via `/home/ubuntu/add_cache_version.py`**.
+  **every `css/common.css` edit must bump the version via `scripts/add_cache_version.py`**.
 
 - Refinement (2026-11-25, v5.x · 五套纸色): theme split into `data-theme` × `data-palette`.
   Added 青笺·石青 / 松烟·墨绿 / 缥缃·藤黄 / 素笺·松墨 alongside 宣纸·朱砂, each with light/dark
@@ -228,13 +265,6 @@ crawler-regenerated) is restyled inline to match.
   compact horizontal rows ≤520; the mobile drawer keeps the 目录 label and pinned 主题. Cache
   bumped to `?v=20261218`.
 
-- Refinement (2026-12-18 · 时政纸色偏红): 时政观点原来的暖米色纸面 `#f3ecdd` 与 时评精读的缃黄
-  `#f1ead3` 过于接近。宣纸纸色重新染成柔绯 `#f2e2de`（卡面 `#fcf7f5`、界栏 `#e4d0cb`、淡墨
-  `#6c5a54`、落墨 `#9d8a84`；暗色相应改为 `#1a1211` / `#241917` / `#3c2825` 等红褐墨色），
-  与青笺的偏蓝、松烟的偏绿保持同等的低饱和辨识度；缥缃（时评精读）不变。对比度：亮色正文
-  13.46:1、次要文字 5.18:1、印面 6.18:1；暗色正文 14.51:1、次要文字 8.41:1、印面 4.67:1。
-  `:root` 默认令牌同步为这套宣纸色。缓存版本升至 `?v=20261218c`。
-
 - Refinement (2026-12-18 · 板块固定纸色): each section now owns a fixed paper palette — 时政观点
   宣纸·朱砂（红）、科技资讯 青笺·石青（蓝）、时评精读 缥缃·藤黄（黄）、原创文章 松烟·墨绿（绿），
   主页与其余页面落回素笺·松墨（sujian）. `data-palette` moved from the visitor-controlled 印谱
@@ -249,6 +279,13 @@ crawler-regenerated) is restyled inline to match.
   `localStorage.palette`) is removed; the 主题 popover now only offers 明暗（跟随系统 / 亮 / 暗）,
   and `theme-boot` restores only `data-theme`. Cache bumped to `?v=20261218b` across all pages,
   templates and `ARTICLE_TEMPLATE` via `scripts/add_cache_version.py`.
+
+- Refinement (2026-12-18 · 时政纸色偏红): 时政观点原来的暖米色纸面 `#f3ecdd` 与 时评精读的缃黄
+  `#f1ead3` 过于接近。宣纸纸色重新染成柔绯 `#f2e2de`（卡面 `#fcf7f5`、界栏 `#e4d0cb`、淡墨
+  `#6c5a54`、落墨 `#9d8a84`；暗色相应改为 `#1a1211` / `#241917` / `#3c2825` 等红褐墨色），
+  与青笺的偏蓝、松烟的偏绿保持同等的低饱和辨识度；缥缃（时评精读）不变。对比度：亮色正文
+  13.46:1、次要文字 5.18:1、印面 6.18:1；暗色正文 14.51:1、次要文字 8.41:1、印面 4.67:1。
+  `:root` 默认令牌同步为这套宣纸色。缓存版本升至 `?v=20261218c`。
 
 - Refinement (2026-12-18 · 主页品牌繁体「彬見」与去掉「每日」印): the homepage masthead h1 and
   mobile top-bar brand now render the brand wordmark as **彬見** (traditional 見) for a stronger
