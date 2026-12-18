@@ -18,7 +18,7 @@
     var menuToggle = document.getElementById('menuToggle');
     var navSidebar = document.getElementById('navSidebar');
     
-    // ========== 主题管理（明暗 · 与纸色正交） ==========
+    // ========== 主题管理（明暗） ==========
     var ThemeManager = {
         STORAGE_KEY: 'theme',
 
@@ -70,7 +70,7 @@
 
         updateAllIcons: function(theme) {
             var icon = theme === 'dark' ? ICONS.sun : ICONS.moon;
-            var label = '配色与明暗';
+            var label = '切换明暗';
 
             var buttons = document.querySelectorAll('.theme-toggle, .theme-toggle-mobile, .theme-toggle-desktop');
             buttons.forEach(function(btn) {
@@ -99,65 +99,7 @@
         }
     };
 
-    // ========== 纸色管理 ==========
-    var PALETTES = [
-        { id: 'xuanzhi', label: '宣纸', name: '宣纸 · 朱砂' },
-        { id: 'qingjian', label: '青笺', name: '青笺 · 石青' },
-        { id: 'songyan', label: '松烟', name: '松烟 · 墨绿' },
-        { id: 'piaoxiang', label: '缥缃', name: '缥缃 · 藤黄' },
-        { id: 'sujian', label: '素笺', name: '素笺 · 松墨' }
-    ];
-
-    var PaletteManager = {
-        STORAGE_KEY: 'palette',
-        DEFAULT: 'xuanzhi',
-
-        init: function() {
-            var saved = this.getSaved();
-            if (saved) {
-                root.setAttribute('data-palette', saved);
-            }
-            this.updateButtons();
-        },
-
-        getSaved: function() {
-            try {
-                var p = localStorage.getItem(this.STORAGE_KEY);
-                return this.isValid(p) ? p : null;
-            } catch (e) {
-                return null;
-            }
-        },
-
-        getCurrent: function() {
-            var p = root.getAttribute('data-palette');
-            return this.isValid(p) ? p : this.DEFAULT;
-        },
-
-        isValid: function(id) {
-            return PALETTES.some(function(p) { return p.id === id; });
-        },
-
-        set: function(id) {
-            if (!this.isValid(id)) return;
-            root.setAttribute('data-palette', id);
-            try {
-                localStorage.setItem(this.STORAGE_KEY, id);
-            } catch (e) {}
-            this.updateButtons();
-        },
-
-        updateButtons: function() {
-            var current = this.getCurrent();
-            document.querySelectorAll('.palette-btn').forEach(function(btn) {
-                var on = btn.getAttribute('data-palette') === current;
-                btn.classList.toggle('active', on);
-                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-            });
-        }
-    };
-
-    // ========== 配色面板 · 印谱 ==========
+    // ========== 明暗面板 · 主题 ==========
     var ThemePanel = {
         el: null,
         opener: null,
@@ -169,7 +111,7 @@
             el.id = 'themePanel';
             el.hidden = true;
             el.setAttribute('role', 'dialog');
-            el.setAttribute('aria-label', '配色与明暗');
+            el.setAttribute('aria-label', '明暗模式');
 
             var modes = [
                 ['system', '跟随系统'],
@@ -179,24 +121,13 @@
                 return '<button type="button" class="mode-btn" data-mode="' + m[0] + '">' + m[1] + '</button>';
             }).join('');
 
-            var swatches = PALETTES.map(function(p) {
-                return '<button type="button" class="palette-btn" data-palette="' + p.id + '" title="' + p.name + '">'
-                    + '<span class="palette-swatch"></span><span>' + p.label + '</span></button>';
-            }).join('');
-
-            el.innerHTML = '<div class="theme-panel-title">配色<small>印谱</small></div>'
-                + '<div class="mode-row" role="group" aria-label="明暗模式">' + modes + '</div>'
-                + '<div class="palette-grid" role="group" aria-label="纸色">' + swatches + '</div>';
+            el.innerHTML = '<div class="theme-panel-title">明暗<small>主题</small></div>'
+                + '<div class="mode-row" role="group" aria-label="明暗模式">' + modes + '</div>';
 
             el.addEventListener('click', function(e) {
                 var modeBtn = e.target.closest('.mode-btn');
                 if (modeBtn) {
                     ThemeManager.setMode(modeBtn.getAttribute('data-mode'));
-                    return;
-                }
-                var paletteBtn = e.target.closest('.palette-btn');
-                if (paletteBtn) {
-                    PaletteManager.set(paletteBtn.getAttribute('data-palette'));
                 }
             });
 
@@ -212,7 +143,6 @@
             this.place(opener);
             this.syncOpeners(true);
             ThemeManager.updateModeButtons();
-            PaletteManager.updateButtons();
 
             var self = this;
             this._outside = function(e) {
@@ -265,8 +195,8 @@
 
         place: function(anchor) {
             var r = anchor.getBoundingClientRect();
-            var panelW = this.el.offsetWidth || 288;
-            var panelH = this.el.offsetHeight || 180;
+            var panelW = this.el.offsetWidth || 232;
+            var panelH = this.el.offsetHeight || 110;
 
             var left = r.left;
             if (left + panelW > window.innerWidth - 12) left = window.innerWidth - 12 - panelW;
@@ -317,7 +247,7 @@
     
     // ========== 事件绑定 ==========
     function bindEvents() {
-        // 主题按钮 → 打开配色印谱
+        // 主题按钮 → 打开明暗面板
         document.querySelectorAll('.theme-toggle, .theme-toggle-mobile, .theme-toggle-desktop').forEach(function(btn) {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -374,7 +304,6 @@
     
     // ========== 初始化 ==========
     function init() {
-        PaletteManager.init();
         ThemeManager.init();
         bindEvents();
     }

@@ -1,6 +1,8 @@
 {% import "_icons.html" as icons %}
+{# 纸色按板块固定：时政观点=宣纸 科技资讯=青笺 原创文章=松烟；其余（如讨论区）落回主页素笺 #}
+{% set section_palettes = {'people': 'xuanzhi', 'tech': 'qingjian', 'daily': 'piaoxiang', 'articles': 'songyan'} %}
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-palette="{{ section_palettes.get(page_type, 'sujian') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,8 +15,8 @@
     <title>{{ page_title }} - 彬见</title>
     <link rel="icon" href="/logo.svg" type="image/svg+xml">
     <link rel="icon" href="/icons.png" type="image/png" sizes="any">
-    <script>/* theme-boot */try{var d=document.documentElement,t=localStorage.getItem('theme'),p=localStorage.getItem('palette');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(p&&['xuanzhi','qingjian','songyan','piaoxiang','sujian'].indexOf(p)>-1)d.setAttribute('data-palette',p);}catch(e){}</script>
-    <link rel="stylesheet" href="/css/common.css?v=20261218">
+    <script>/* theme-boot */try{var d=document.documentElement,t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t);}catch(e){}</script>
+    <link rel="stylesheet" href="/css/common.css?v=20261218b">
     {% block extra_css %}{% endblock %}
 </head>
 <body>
@@ -50,7 +52,7 @@
         {% block content %}{% endblock %}
     </div>
 
-    <script src="/js/common.js?v=20261218"></script>
+    <script src="/js/common.js?v=20261218b"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

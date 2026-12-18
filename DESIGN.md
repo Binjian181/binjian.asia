@@ -37,34 +37,41 @@ AI default.
 Gradients are removed everywhere; `--accent-gradient` is defined as a flat seal color only for
 backward-compat with inline `var(--accent-gradient)` usages, which now render solid.
 
-## Palette variants · 五套纸色（2026-11-25）
+## Palette variants · 五套纸色（2026-11-25，2026-12-18 改为板块固定）
 
-主题拆成两个正交维度：`data-theme`（light / dark）与 `data-palette`（纸色）。无 `data-palette`
-时即默认的 宣纸·朱砂；五套共用同一套组件、印章语法与来源签，只换纸面、墨色与单一实色印色，
-不引入第二强调色，也不回退到被否决的渐变主题。
+主题保留 `data-theme`（light / dark）作为唯一可切换维度；`data-palette`（纸色）不再由访客选择，
+而是按页面所属板块固定写在 `<html>` 上，并允许挂在任意元素上（主页四栏册页各带一套）。
+五套共用同一套组件、印章语法与来源签，只换纸面、墨色与单一实色印色，不引入第二强调色，
+也不回退到被否决的渐变主题。
 
-| `data-palette` | 名称 | 亮色 纸 / 印 | 暗色 纸 / 印 | 气质 |
-|---|---|---|---|---|
-| *(默认)* | 宣纸·朱砂 | `#f3ecdd` / `#b1342b` | `#16130d` / `#d9543f` | 原世界，暖纸朱批 |
-| `qingjian` | 青笺·石青 | `#e7edf0` / `#2c5c79` | `#0f151a` / `#7ba6c4` | 冷纸、清冷 |
-| `songyan` | 松烟·墨绿 | `#ecefe8` / `#33523d` | `#111510` / `#86a98b` | 灰绿、沉静 |
-| `piaoxiang` | 缥缃·藤黄 | `#f1ead3` / `#836011` | `#16120a` / `#d1a54c` | 书帙装帧、温润 |
-| `sujian` | 素笺·松墨 | `#efede8` / `#3b352c` | `#131211` / `#b8ae9c` | 无彩、最安静 |
+| `data-palette` | 名称 | 固定板块 | 亮色 纸 / 印 | 暗色 纸 / 印 | 气质 |
+|---|---|---|---|---|---|
+| `xuanzhi` | 宣纸·朱砂（红） | 时政观点 | `#f3ecdd` / `#b1342b` | `#16130d` / `#d9543f` | 原世界，暖纸朱批 |
+| `qingjian` | 青笺·石青（蓝） | 科技资讯 | `#e7edf0` / `#2c5c79` | `#0f151a` / `#7ba6c4` | 冷纸、清冷 |
+| `piaoxiang` | 缥缃·藤黄（黄） | 时评精读 | `#f1ead3` / `#836011` | `#16120a` / `#d1a54c` | 书帙装帧、温润 |
+| `songyan` | 松烟·墨绿（绿） | 原创文章 | `#ecefe8` / `#33523d` | `#111510` / `#86a98b` | 灰绿、沉静 |
+| `sujian` | 素笺·松墨（无彩） | 主页 / 其他 | `#efede8` / `#3b352c` | `#131211` / `#b8ae9c` | 无彩、最安静 |
 
 - 对比度：正文/纸面 13.4–14.8:1；次要文字 5.3–8.4:1；印面文字（`--on-seal`）亮色 5.4–8.7:1、
   暗色 4.67–8.18:1。每套亮色用白字压印、暗色用纸色字压亮印，与既有 `--on-seal` 约定一致。
 - `nav-btn.active`、今日朱印徽标、页码圆章、回顶/随机跳转按钮统一改用 `var(--on-seal)`，
   不再写死白色——否则亮印纸色（青笺、素笺暗色）上的白字会失守 4.5:1。
 - 来源签与数据分级色保持语义固定，不随纸色变化（人民网签仍随 `--seal` 走，维持“权威红=印章色”）。
-- 切换入口：点导航/顶栏「主题」打开「印谱」小面板——上排明暗（跟随系统 / 亮 / 暗），下排五枚
-  纸色签。纸色签样本固定画亮色纸面与印色，不随当前明暗翻转，便于横向比较。
-- 实现：令牌分别写在 `:root[data-palette=…]:not([data-theme="dark"])`、
-  `@media (prefers-color-scheme: dark)` 内的 `:root:not([data-theme="light"])[data-palette=…]`
-  与 `[data-theme="dark"][data-palette=…]` 三处；`js/common.js` 的 `PaletteManager` /
-  `ThemePanel` 管理 `localStorage.palette`，面板按触发按钮定位、点外部/滚动/Esc 关闭。
+- 板块映射：`templates/base.html` 的 `section_palettes`（people→xuanzhi、tech→qingjian、
+  daily→piaoxiang、articles→songyan，其余 sujian）；`templates/daily.html`、
+  `templates/daily_detail.html`、`scripts/process_original_articles.py` 的 `ARTICLE_TEMPLATE`
+  直接写各自纸色；`index.html` 根为 `sujian`，四张 `.quick-card` 链接各带
+  `data-palette`（xuanzhi / qingjian / piaoxiang / songyan），纸面、图标、悬停染色与
+  朱丝栏均取自所在板块的令牌。
+- 切换入口：点导航/顶栏「主题」只打开「明暗」小面板（跟随系统 / 亮 / 暗三项），
+  不再有纸色签，也不读写 `localStorage.palette`；面板按触发按钮定位、点外部/滚动/Esc 关闭。
+- 实现：令牌分别写在 `[data-palette=…]`（亮色）、`@media (prefers-color-scheme: dark)` 内的
+  `:root:not([data-theme="light"])[data-palette=…]` 与 `:root:not([data-theme="light"]) [data-palette=…]`、
+  `[data-theme="dark"][data-palette=…]` 与 `[data-theme="dark"] [data-palette=…]`；`js/common.js` 的
+  `ThemeManager` / `ThemePanel` 只管明暗与 `localStorage.theme`。
 - 首屏：`<head>` 内的 `theme-boot` 内联脚本（由 `scripts/add_cache_version.py` 注入全部页面与
-  模板）在样式表之前恢复明暗与纸色，避免闪一下默认纸面。
-- 打印：`@media print` 仍强制白纸黑字，纸色选择不影响导出。
+  模板）在样式表之前只恢复明暗，纸色由页面/板块标记固定，避免闪烁。
+- 打印：`@media print` 仍强制白纸黑字，纸色不影响导出。
 
 ### Source-tag harmonized palette (印学)
 Per-source chips keep recognizable distinct hues but are muted into the world: 人民网 → 朱砂
@@ -220,3 +227,18 @@ crawler-regenerated) is restyled inline to match.
   broke the single-accent rule. Responsive: 4 columns ≥1200, 2×2 grid (horizontal 朱丝栏) below,
   compact horizontal rows ≤520; the mobile drawer keeps the 目录 label and pinned 主题. Cache
   bumped to `?v=20261218`.
+
+- Refinement (2026-12-18 · 板块固定纸色): each section now owns a fixed paper palette — 时政观点
+  宣纸·朱砂（红）、科技资讯 青笺·石青（蓝）、时评精读 缥缃·藤黄（黄）、原创文章 松烟·墨绿（绿），
+  主页与其余页面落回素笺·松墨（sujian）. `data-palette` moved from the visitor-controlled 印谱
+  picker to HTML attributes: `base.html` maps `page_type` → palette, the daily and original
+  templates/`ARTICLE_TEMPLATE` pin theirs, and all 274 existing generated pages were patched to
+  match. On the homepage the four `.quick-card` links each carry their section's `data-palette`,
+  so each 册页 column shows its own paper, seal icon, 朱丝栏 tint and hover wash (using the light
+  宣纸 sheet's neutral rule inherited where needed) — restoring the section colour-coding through
+  paper tints rather than saturated grounds. Palette token selectors were generalised to
+  `[data-palette=…]` and descendant/self dark variants so nested cards can switch palettes within
+  one page. The 印谱 picker (`PaletteManager`, `.palette-grid/.palette-btn/.palette-swatch`,
+  `localStorage.palette`) is removed; the 主题 popover now only offers 明暗（跟随系统 / 亮 / 暗）,
+  and `theme-boot` restores only `data-theme`. Cache bumped to `?v=20261218b` across all pages,
+  templates and `ARTICLE_TEMPLATE` via `scripts/add_cache_version.py`.

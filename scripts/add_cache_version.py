@@ -10,7 +10,7 @@ CSS/JS 在线上带一年缓存，改了文件而不换版本号，老访客看�
     （改这些，未来生成的页面自动带上版本号与引导脚本）
 
 同时把 /css/common.css 与 /js/common.js 统一成当前版本，并在样式表前
-插入 theme-boot 内联脚本：首屏渲染前应用已保存的明暗与纸色，避免闪烁。
+写入 theme-boot 内联脚本：首屏渲染前只应用已保存的明暗（纸色由页面所属板块固定），避免闪烁。
 
 用法：
   python scripts/add_cache_version.py           # 写入
@@ -21,16 +21,16 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-VER = '20261218'
+VER = '20261218b'
 WRITE = '--check' not in sys.argv
 
 BOOT = (
     '<script>/* theme-boot */try{var d=document.documentElement,'
-    "t=localStorage.getItem('theme'),p=localStorage.getItem('palette');"
+    "t=localStorage.getItem('theme');"
     "if(t==='light'||t==='dark')d.setAttribute('data-theme',t);"
-    "if(p&&['xuanzhi','qingjian','songyan','piaoxiang','sujian'].indexOf(p)>-1)"
-    "d.setAttribute('data-palette',p);}catch(e){}</script>"
+    "}catch(e){}</script>"
 )
+BOOT_RE = re.compile(r'<script>/\* theme-boot \*/.*?</script>', re.S)
 
 CSS_REF = re.compile(r'/css/common\.css(?:\?v=[0-9a-z]+)?')
 JS_REF = re.compile(r'/js/common\.js(?:\?v=[0-9a-z]+)?')
@@ -52,7 +52,9 @@ def targets():
 def refresh(text):
     text = CSS_REF.sub('/css/common.css?v=' + VER, text)
     text = JS_REF.sub('/js/common.js?v=' + VER, text)
-    if 'theme-boot' not in text:
+    if BOOT_RE.search(text):
+        text = BOOT_RE.sub(BOOT, text, count=1)
+    else:
         text = CSS_LINE.sub(lambda m: m.group(1) + BOOT + '\n' + m.group(1) + m.group(2), text, count=1)
     return text
 

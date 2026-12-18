@@ -127,11 +127,76 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 
 /* ========== 纸色调色板 ==========
    与明暗正交：data-palette 换纸色与印色，data-theme 换明暗。
+   纸色按板块固定：主页 素笺(sujian)、时政观点 宣纸(xuanzhi)、科技资讯 青笺(qingjian)、
+   时评精读 缥缃(piaoxiang)、原创文章 松烟(songyan)；主题切换只换明暗。
+   令牌挂在任意 [data-palette] 元素上，因此主页的册页卡片可各自带一套纸色。
    无 data-palette 时即上方默认的 宣纸·朱砂。
    每套都只动纸面、墨色与单一实色印章，不引入第二强调色，也不回退到渐变。 */
 
+/* 宣纸 · 朱砂（时政观点；与 :root 默认值一致） */
+[data-palette="xuanzhi"] {
+    color-scheme: light;
+    --bg-color: #f3ecdd;
+    --text-color: #211c15;
+    --card-bg: #fbf6ea;
+    --border-color: #e2d7c2;
+    --secondary-text: #6a5f4f;
+    --muted-text: #9c9080;
+    --shadow-color: rgba(33, 28, 21, 0.08);
+    --accent-color: #b1342b;
+    --accent-gradient: #b1342b;
+    --seal: #b1342b;
+    --on-seal: #fff;
+    --seal-soft: rgba(177, 52, 43, 0.10);
+    --rule: rgba(33, 28, 21, 0.14);
+    --seal-shadow: rgba(177, 52, 43, 0.30);
+    --seal-shadow-hover: rgba(177, 52, 43, 0.40);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"])[data-palette="xuanzhi"],
+    :root:not([data-theme="light"]) [data-palette="xuanzhi"] {
+        color-scheme: dark;
+        --bg-color: #16130d;
+        --text-color: #ece1cf;
+        --card-bg: #1f1a12;
+        --border-color: #342d20;
+        --secondary-text: #b3a78e;
+        --muted-text: #8a7e69;
+        --shadow-color: rgba(0, 0, 0, 0.45);
+        --accent-color: #d9543f;
+        --accent-gradient: #d9543f;
+        --seal: #d9543f;
+        --on-seal: #16130d;
+        --seal-soft: rgba(217, 84, 63, 0.16);
+        --rule: rgba(236, 225, 207, 0.16);
+        --seal-shadow: rgba(217, 84, 63, 0.30);
+        --seal-shadow-hover: rgba(217, 84, 63, 0.40);
+    }
+}
+
+[data-theme="dark"][data-palette="xuanzhi"],
+[data-theme="dark"] [data-palette="xuanzhi"] {
+    color-scheme: dark;
+    --bg-color: #16130d;
+    --text-color: #ece1cf;
+    --card-bg: #1f1a12;
+    --border-color: #342d20;
+    --secondary-text: #b3a78e;
+    --muted-text: #8a7e69;
+    --shadow-color: rgba(0, 0, 0, 0.45);
+    --accent-color: #d9543f;
+    --accent-gradient: #d9543f;
+    --seal: #d9543f;
+    --on-seal: #16130d;
+    --seal-soft: rgba(217, 84, 63, 0.16);
+    --rule: rgba(236, 225, 207, 0.16);
+    --seal-shadow: rgba(217, 84, 63, 0.30);
+    --seal-shadow-hover: rgba(217, 84, 63, 0.40);
+}
+
 /* 青笺 · 石青（冷纸 + 石青印） */
-:root[data-palette="qingjian"]:not([data-theme="dark"]) {
+[data-palette="qingjian"] {
     color-scheme: light;
     --bg-color: #e7edf0;
     --text-color: #1a2429;
@@ -151,7 +216,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"])[data-palette="qingjian"] {
+    :root:not([data-theme="light"])[data-palette="qingjian"],
+    :root:not([data-theme="light"]) [data-palette="qingjian"] {
         color-scheme: dark;
         --bg-color: #0f151a;
         --text-color: #dde7ed;
@@ -171,7 +237,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     }
 }
 
-[data-theme="dark"][data-palette="qingjian"] {
+[data-theme="dark"][data-palette="qingjian"],
+[data-theme="dark"] [data-palette="qingjian"] {
     color-scheme: dark;
     --bg-color: #0f151a;
     --text-color: #dde7ed;
@@ -191,7 +258,7 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 /* 松烟 · 墨绿（灰绿纸 + 松烟绿印） */
-:root[data-palette="songyan"]:not([data-theme="dark"]) {
+[data-palette="songyan"] {
     color-scheme: light;
     --bg-color: #ecefe8;
     --text-color: #1d241c;
@@ -211,7 +278,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"])[data-palette="songyan"] {
+    :root:not([data-theme="light"])[data-palette="songyan"],
+    :root:not([data-theme="light"]) [data-palette="songyan"] {
         color-scheme: dark;
         --bg-color: #111510;
         --text-color: #e2e8db;
@@ -231,7 +299,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     }
 }
 
-[data-theme="dark"][data-palette="songyan"] {
+[data-theme="dark"][data-palette="songyan"],
+[data-theme="dark"] [data-palette="songyan"] {
     color-scheme: dark;
     --bg-color: #111510;
     --text-color: #e2e8db;
@@ -251,7 +320,7 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 /* 缥缃 · 藤黄（缃纸 + 藤黄褐印，书帙装帧色） */
-:root[data-palette="piaoxiang"]:not([data-theme="dark"]) {
+[data-palette="piaoxiang"] {
     color-scheme: light;
     --bg-color: #f1ead3;
     --text-color: #241f13;
@@ -271,7 +340,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"])[data-palette="piaoxiang"] {
+    :root:not([data-theme="light"])[data-palette="piaoxiang"],
+    :root:not([data-theme="light"]) [data-palette="piaoxiang"] {
         color-scheme: dark;
         --bg-color: #16120a;
         --text-color: #ece2c9;
@@ -291,7 +361,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     }
 }
 
-[data-theme="dark"][data-palette="piaoxiang"] {
+[data-theme="dark"][data-palette="piaoxiang"],
+[data-theme="dark"] [data-palette="piaoxiang"] {
     color-scheme: dark;
     --bg-color: #16120a;
     --text-color: #ece2c9;
@@ -311,7 +382,7 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 /* 素笺 · 松墨（中和灰纸 + 无彩墨印，最安静的一套） */
-:root[data-palette="sujian"]:not([data-theme="dark"]) {
+[data-palette="sujian"] {
     color-scheme: light;
     --bg-color: #efede8;
     --text-color: #1f1d1a;
@@ -331,7 +402,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 }
 
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"])[data-palette="sujian"] {
+    :root:not([data-theme="light"])[data-palette="sujian"],
+    :root:not([data-theme="light"]) [data-palette="sujian"] {
         color-scheme: dark;
         --bg-color: #131211;
         --text-color: #e7e2d8;
@@ -351,7 +423,8 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     }
 }
 
-[data-theme="dark"][data-palette="sujian"] {
+[data-theme="dark"][data-palette="sujian"],
+[data-theme="dark"] [data-palette="sujian"] {
     color-scheme: dark;
     --bg-color: #131211;
     --text-color: #e7e2d8;
@@ -602,15 +675,14 @@ a {
     height: 20px;
 }
 
-/* ========== 配色面板 · 印谱 ========== */
-/* 点「主题」弹出：上排明暗（系统/亮/暗），下排五枚纸色签。
-   纸色签画的是各套亮色纸面与印色，样本不随当前明暗翻转，方便直接比较。 */
+/* ========== 明暗面板 · 主题 ========== */
+/* 纸色已按板块固定，点「主题」只选明暗（跟随系统 / 亮 / 暗）。 */
 .theme-panel {
     position: fixed;
     z-index: 1200;
-    width: 288px;
+    width: 232px;
     max-width: calc(100vw - 24px);
-    padding: 14px 14px 12px;
+    padding: 14px 14px 14px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-top: 3px solid var(--seal);
@@ -643,7 +715,6 @@ a {
 .mode-row {
     display: flex;
     gap: 6px;
-    margin-bottom: 12px;
 }
 
 .mode-btn {
@@ -670,73 +741,9 @@ a {
     color: var(--on-seal);
 }
 
-.palette-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-}
-
-.palette-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    padding: 7px 2px 6px;
-    border: 1px solid var(--border-color);
-    border-radius: 3px;
-    background: transparent;
-    color: var(--secondary-text);
-    font-family: var(--font-serif);
-    font-size: 12px;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-}
-
-.palette-btn:hover {
-    border-color: var(--seal);
-    color: var(--text-color);
-}
-
-.palette-btn.active {
-    border-color: var(--seal);
-    box-shadow: inset 0 0 0 1px var(--seal);
-    color: var(--text-color);
-}
-
-.mode-btn:focus-visible,
-.palette-btn:focus-visible {
+.mode-btn:focus-visible {
     outline: 2px solid var(--seal);
     outline-offset: 1px;
-}
-
-.palette-swatch {
-    position: relative;
-    width: 30px;
-    height: 20px;
-    border: 1px solid rgba(0, 0, 0, 0.16);
-    background: var(--sw-paper, #f3ecdd);
-}
-
-.palette-swatch::after {
-    content: '';
-    position: absolute;
-    right: 2px;
-    bottom: 2px;
-    width: 8px;
-    height: 8px;
-    background: var(--sw-seal, #b1342b);
-}
-
-.palette-btn[data-palette="xuanzhi"] .palette-swatch { --sw-paper: #f3ecdd; --sw-seal: #b1342b; }
-.palette-btn[data-palette="qingjian"] .palette-swatch { --sw-paper: #e7edf0; --sw-seal: #2c5c79; }
-.palette-btn[data-palette="songyan"] .palette-swatch { --sw-paper: #ecefe8; --sw-seal: #33523d; }
-.palette-btn[data-palette="piaoxiang"] .palette-swatch { --sw-paper: #f1ead3; --sw-seal: #836011; }
-.palette-btn[data-palette="sujian"] .palette-swatch { --sw-paper: #efede8; --sw-seal: #3b352c; }
-
-/* 暗色模式下纸色签的描边加深，避免浅纸面在深底上发灰 */
-[data-theme="dark"] .palette-swatch {
-    border-color: rgba(255, 255, 255, 0.18);
 }
 
 /* ========== 页面标题头部 ========== */
@@ -1361,6 +1368,8 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     flex-direction: column;
     min-width: 0;
     padding: 26px 26px 22px;
+    /* 每栏带所属板块的 data-palette，纸面/墨色/印色取自该板块 */
+    background-color: var(--bg-color);
     color: var(--text-color);
     cursor: pointer;
     text-decoration: none;
@@ -1373,7 +1382,7 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 }
 
 .quick-card:hover {
-    background-color: var(--seal-soft);
+    background-color: color-mix(in srgb, var(--seal) 12%, var(--bg-color));
 }
 
 .quick-card:focus-visible {
@@ -2299,7 +2308,7 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     }
 
     .quick-card:active {
-        background-color: var(--seal-soft);
+        background-color: color-mix(in srgb, var(--seal) 12%, var(--bg-color));
     }
 
     .filter-btn:active {
