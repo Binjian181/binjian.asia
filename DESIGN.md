@@ -207,3 +207,16 @@ crawler-regenerated) is restyled inline to match.
   3 original pages were updated by mechanical string replacement (meta descriptions, og:site_name,
   article `<title>` suffix, one visible byline) — no CSS/JS change, so `?v=20261214` stands.
   Section list pages now carry a ` - 彬见` title suffix via `base.html`.
+
+- Refinement (2026-12-18 · 首页册页布局): the homepage no longer sits as a short strip at
+  the top of a tall window. `body` is a flex column (`min-height: 100vh`) and `.home-container`
+  fills the remaining height; the left `.sidebar-left` is a full-height 目录 rail (label at top,
+  主题 pinned to the bottom above a hairline); the masthead 题签 is enlarged (seal 60px, h1 40px
+  serif); and the four boards live on one 宣纸 sheet (`.quick-entry`) stretched to the remaining
+  height, split by seal-tinted 朱丝栏 (`color-mix(in srgb, var(--seal) 28%, transparent)`),
+  with seal stroke icons, serif titles, a 朱印「每日」 chip on 时评精读, and a bottom-right arrow
+  that turns seal and slides on hover while the column takes `--seal-soft`. This replaced the
+  four saturated coloured quick-card grounds (red/blue/amber/green), which duplicated the nav and
+  broke the single-accent rule. Responsive: 4 columns ≥1200, 2×2 grid (horizontal 朱丝栏) below,
+  compact horizontal rows ≤520; the mobile drawer keeps the 目录 label and pinned 主题. Cache
+  bumped to `?v=20261218`.

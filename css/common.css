@@ -1198,27 +1198,25 @@ a {
 /* 本区内容原先以内联 <style> 分散在 4 处（index.html / templates/daily_detail.html /
 process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.html）。 值一律照抄，仅重写选择器作用域 —— 三义冲突类（.article-header/.article-title/.article-meta） 按上下文加前缀：daily 详情 .main-content、原创详情 .article-container。 各断点规则不在此处，统一并入文件末尾响应式区。阶段 2 前后面貌逐像素等价。 */
 /* ---- 回收：index.html 首页 ---- */
+/* 首页是一张摊开的册页：左侧目录通高，右侧「题签 + 四栏朱丝栏」撑满一屏。
+   四个板块不再是四张彩色卡片，而是同一张纸上以朱丝栏分隔的四栏。 */
 .home-container {
     flex: 1;
-    /* 原为 1200px 三列（200 + 1fr + 300）；右侧栏移除后按 876px 定宽 + auto 外边距居中，
-       使「左栏 + 中间内容」整体居中。中间内容宽度与改版前一致。
-       视口 ≥1200px 时放宽到与板块页 .container 同宽，四个板块一行排开。 */
-    width: 876px;
-    max-width: calc(100% - 40px);
-    margin: 24px auto;
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 28px 0 32px;
     display: flex;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 24px;
 }
 
-/* ---- 首页题头 ---- */
+/* ---- 首页题头（题签） ---- */
 .home-header {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 24px 28px;
-    margin-bottom: 20px;
+    gap: 20px;
+    padding: 30px 36px;
     background: var(--card-bg);
     border: 1px solid var(--border-color);
     border-top: 3px solid var(--seal);
@@ -1227,19 +1225,19 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 }
 
 .home-seal {
-    width: 44px;
-    height: 44px;
+    width: 60px;
+    height: 60px;
     flex: none;
     display: block;
 }
 
 .home-header h1 {
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: 40px;
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    margin-bottom: 4px;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
 }
 
 .home-header > div {
@@ -1247,22 +1245,44 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 }
 
 .home-tagline {
-    font-size: 14px;
-    color: var(--muted-text);
-    letter-spacing: 0.04em;
+    font-size: 15px;
+    color: var(--secondary-text);
+    letter-spacing: 0.06em;
     line-height: 1.7;
 }
 
 .sidebar-left {
     flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
     background: var(--card-bg);
-    border-radius: 8px;
-    padding: 16px 0;
+    border-radius: 4px;
+    padding: 18px 0 10px;
     border: 1px solid var(--border-color);
+}
+
+.sidebar-label {
+    padding: 0 20px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--muted-text);
 }
 
 .sidebar-menu {
     list-style: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-menu li:last-child {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-color);
 }
 
 .sidebar-menu li a {
@@ -1311,10 +1331,11 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 }
 
 .content-main {
-    flex: 0 1 652px;
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .brand-name {
@@ -1322,61 +1343,53 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     color: var(--text-color);
 }
 
+/* 板块册页：一张纸，四栏（窄于 1200px 时折成两行两栏），撑满题签以下的剩余高度 */
 .quick-entry {
+    --column-rule: color-mix(in srgb, var(--seal) 28%, transparent);
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 16px;
+    grid-auto-rows: 1fr;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
 }
 
 .quick-card {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    border-radius: 4px;
-    padding: 22px 24px;
-    color: white;
+    padding: 26px 26px 22px;
+    color: var(--text-color);
     cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
     text-decoration: none;
-    box-shadow: 0 2px 12px var(--shadow-color);
+    transition: background-color 0.2s ease;
+}
+
+.quick-card + .quick-card {
+    border-left: 1px solid var(--border-color);
+    border-left: 1px solid var(--column-rule);
 }
 
 .quick-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px var(--shadow-color);
+    background-color: var(--seal-soft);
 }
 
 .quick-card:focus-visible {
     outline: 2px solid var(--seal);
-    outline-offset: 3px;
-}
-
-/* 板块语义色：与来源签同源。藤黄压暗到 #8a5f1c，白字 5.62:1（原 #b07a2a 仅 3.71:1） */
-.quick-card-red {
-    background: #b1342b;
-}
-
-.quick-card-blue {
-    background: #3f5d7a;
-}
-
-.quick-card-green {
-    background: #2f6f5b;
-}
-
-.quick-card-amber {
-    background: #8a5f1c;
+    outline-offset: -4px;
 }
 
 .quick-card-icon {
-    margin-bottom: 10px;
+    margin-bottom: 20px;
+    color: var(--seal);
     line-height: 0;
 }
 
 .quick-card-icon svg {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     display: block;
 }
 
@@ -1385,15 +1398,76 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 }
 
 .quick-card-title {
-    font-size: 18px;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    transition: color 0.2s ease;
+}
+
+.quick-card:hover .quick-card-title {
+    color: var(--seal);
+}
+
+/* 朱印「每日」：只标在每日更新的时评精读栏 */
+.quick-card-mark {
+    display: inline-block;
+    vertical-align: 0.35em;
+    margin-left: 8px;
+    padding: 2px 6px 3px;
+    font-family: var(--font-sans);
+    font-size: 11px;
     font-weight: 600;
-    margin-bottom: 4px;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    background: var(--seal);
+    color: var(--on-seal);
+    border-radius: 3px;
 }
 
 .quick-card-desc {
     font-size: 14px;
-    line-height: 1.5;
-    opacity: 0.9;
+    line-height: 1.8;
+    letter-spacing: 0.02em;
+    color: var(--secondary-text);
+}
+
+.quick-card-go {
+    margin-top: auto;
+    padding-top: 24px;
+    display: flex;
+    justify-content: flex-end;
+    color: var(--secondary-text);
+    line-height: 0;
+    transition: color 0.2s ease;
+}
+
+.quick-card-go svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.2s ease;
+}
+
+.quick-card:hover .quick-card-go {
+    color: var(--seal);
+}
+
+.quick-card:hover .quick-card-go svg {
+    transform: translateX(4px);
+}
+
+/* 两栏排布（<1200px）：奇数列去左栏线，后两栏加横向朱丝栏 */
+@media (max-width: 1199px) {
+    .quick-card:nth-child(odd) {
+        border-left: none;
+    }
+
+    .quick-card:nth-child(n+3) {
+        border-top: 1px solid var(--border-color);
+        border-top: 1px solid var(--column-rule);
+    }
 }
 
 /* ---- 回收：templates/daily_detail.html 时评精读详情 ---- */
@@ -1903,16 +1977,8 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 }
 
 /* ========== 响应式设计 ========== */
-/* 宽屏：首页与板块页同宽，四个板块单行排开 */
+/* 宽屏：首页四栏册页一行排开 */
 @media (min-width: 1200px) {
-    .home-container {
-        width: 1200px;
-    }
-
-    .content-main {
-        flex: 1 1 auto;
-    }
-
     .quick-entry {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
@@ -1979,11 +2045,11 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 
     /* 左栏收进抽屉后，中间内容独占并撑满整屏（只留 14px 呼吸边）。
        width 同理不能写 auto，否则 .home-container 会被横向 auto 外边距压成
-       fit-content（实测 390px 手机上只有 195px，四个卡片只剩半屏宽）。 */
+       fit-content（实测 390px 手机上只有 195px，册页只剩半屏宽）。 */
     .home-container {
         width: 100%;
         max-width: none;
-        padding: 0 14px;
+        padding: 0 14px 24px;
     }
 
     .content-main {
@@ -1993,6 +2059,11 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 
     .home-header {
         padding: 20px 22px;
+    }
+
+    .home-seal {
+        width: 44px;
+        height: 44px;
     }
 
     .home-header h1 {
@@ -2006,15 +2077,14 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
 
     .quick-entry {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
     }
 
     .quick-card {
-        padding: 18px;
+        padding: 22px 20px;
     }
 
     .quick-card-title {
-        font-size: 17px;
+        font-size: 22px;
     }
 
     .quick-card-desc {
@@ -2022,7 +2092,8 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     }
 
     .sidebar-left.open {
-        display: block;
+        display: flex;
+        flex-direction: column;
         position: fixed;
         top: var(--topbar-h);
         left: 0;
@@ -2101,17 +2172,16 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     }
 }
 
-/* 窄屏手机：四个板块收成横向条目，一屏可览 */
+/* 窄屏手机：四栏收成横向条目，以横向朱丝栏相隔，一屏可览 */
 @media (max-width: 520px) {
     .home-header {
         gap: 14px;
         padding: 18px 20px;
-        margin-bottom: 16px;
     }
 
     .home-seal {
-        width: 38px;
-        height: 38px;
+        width: 40px;
+        height: 40px;
     }
 
     .home-header h1 {
@@ -2123,15 +2193,22 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     }
 
     .quick-entry {
+        flex: none;
         grid-template-columns: 1fr;
-        gap: 10px;
+        grid-auto-rows: auto;
     }
 
     .quick-card {
         flex-direction: row;
         align-items: center;
         gap: 14px;
-        padding: 14px 16px;
+        padding: 15px 16px;
+    }
+
+    .quick-card + .quick-card {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        border-top: 1px solid var(--column-rule);
     }
 
     .quick-card-icon {
@@ -2143,13 +2220,31 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
         height: 24px;
     }
 
+    .quick-card-body {
+        flex: 1;
+    }
+
     .quick-card-title {
-        font-size: 16px;
+        font-size: 17px;
         margin-bottom: 2px;
+    }
+
+    .quick-card-mark {
+        vertical-align: 0.2em;
+        margin-left: 6px;
+        padding: 1px 5px 2px;
+        font-size: 10px;
     }
 
     .quick-card-desc {
         font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .quick-card-go {
+        margin-top: 0;
+        padding-top: 0;
+        margin-left: auto;
     }
 }
 
@@ -2204,7 +2299,7 @@ process_original_articles.py 的 ARTICLE_TEMPLATE / templates/discussion_page.ht
     }
 
     .quick-card:active {
-        filter: brightness(0.94);
+        background-color: var(--seal-soft);
     }
 
     .filter-btn:active {
