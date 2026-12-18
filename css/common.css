@@ -8,20 +8,20 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 /* ========== CSS 变量定义 ========== */
 :root {
     color-scheme: light;
-    /* 亮色模式 · 宣纸暖白 */
-    --bg-color: #f3ecdd;
-    /* 宣纸 paper ground */
+    /* 亮色模式 · 宣纸偏红（与 [data-palette="xuanzhi"] 一致） */
+    --bg-color: #f2e2de;
+    /* 宣纸纸面 */
     --text-color: #211c15;
     /* 墨 ink */
-    --card-bg: #fbf6ea;
+    --card-bg: #fcf7f5;
     /* 米白 card */
-    --border-color: #e2d7c2;
+    --border-color: #e4d0cb;
     /* 界栏 hairline border */
-    --secondary-text: #6a5f4f;
+    --secondary-text: #6c5a54;
     /* 淡墨 */
-    --muted-text: #9c9080;
+    --muted-text: #9d8a84;
     /* 落墨灰 */
-    --shadow-color: rgba(33, 28, 21, 0.08);
+    --shadow-color: rgba(35, 27, 24, 0.08);
     /* 单一强调色 · 朱砂 / 印泥红（克制 restraints，非渐变 slop） */
     --accent-color: #b1342b;
     --accent-gradient: #b1342b;
@@ -32,7 +32,7 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     --on-seal: #fff;
     /* 朱砂实心面上的前景色（亮色白字 6.2:1） */
     --seal-soft: rgba(177, 52, 43, 0.10);
-    --rule: rgba(33, 28, 21, 0.14);
+    --rule: rgba(35, 27, 24, 0.14);
     /* 朱丝栏 / 界行 */
     /* 字体：阅读用宋体（古籍气），UI 用系统无衬线 */
     --font-serif: 'Songti SC', 'STSong', 'Source Han Serif SC', 'Noto Serif SC', 'SimSun', serif;
@@ -65,12 +65,12 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg-color: #16130d;
-        --text-color: #ece1cf;
-        --card-bg: #1f1a12;
-        --border-color: #342d20;
-        --secondary-text: #b3a78e;
-        --muted-text: #8a7e69;
+        --bg-color: #1a1211;
+        --text-color: #f0e1dd;
+        --card-bg: #241917;
+        --border-color: #3c2825;
+        --secondary-text: #c2aaa4;
+        --muted-text: #97817c;
         --shadow-color: rgba(0, 0, 0, 0.45);
         --accent-color: #d9543f;
         --accent-gradient: #d9543f;
@@ -78,7 +78,7 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
         /* 亮化的朱砂面上白字仅 3.97:1，故暗色沿用来源签的墨字约定（4.67:1） */
         --on-seal: #16130d;
         --seal-soft: rgba(217, 84, 63, 0.16);
-        --rule: rgba(236, 225, 207, 0.16);
+        --rule: rgba(240, 225, 221, 0.16);
         /* 数据可视化例外 · 栏目分级四色（暗色变体） */
         --tier-highest:      #89b4f0;
         --tier-highest-bg:   #16233a;
@@ -97,12 +97,12 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 /* 暗色模式 - 手动切换 */
 [data-theme="dark"] {
     color-scheme: dark;
-    --bg-color: #16130d;
-    --text-color: #ece1cf;
-    --card-bg: #1f1a12;
-    --border-color: #342d20;
-    --secondary-text: #b3a78e;
-    --muted-text: #8a7e69;
+    --bg-color: #1a1211;
+    --text-color: #f0e1dd;
+    --card-bg: #241917;
+    --border-color: #3c2825;
+    --secondary-text: #c2aaa4;
+    --muted-text: #97817c;
     --shadow-color: rgba(0, 0, 0, 0.45);
     --accent-color: #d9543f;
     --accent-gradient: #d9543f;
@@ -110,7 +110,7 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     /* 亮化的朱砂面上白字仅 3.97:1，故暗色沿用来源签的墨字约定（4.67:1） */
     --on-seal: #16130d;
     --seal-soft: rgba(217, 84, 63, 0.16);
-    --rule: rgba(236, 225, 207, 0.16);
+    --rule: rgba(240, 225, 221, 0.16);
     /* 数据可视化例外 · 栏目分级四色（暗色变体） */
     --tier-highest:      #89b4f0;
     --tier-highest-bg:   #16233a;
@@ -136,19 +136,19 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 /* 宣纸 · 朱砂（时政观点；与 :root 默认值一致） */
 [data-palette="xuanzhi"] {
     color-scheme: light;
-    --bg-color: #f3ecdd;
+    --bg-color: #f2e2de;
     --text-color: #211c15;
-    --card-bg: #fbf6ea;
-    --border-color: #e2d7c2;
-    --secondary-text: #6a5f4f;
-    --muted-text: #9c9080;
-    --shadow-color: rgba(33, 28, 21, 0.08);
+    --card-bg: #fcf7f5;
+    --border-color: #e4d0cb;
+    --secondary-text: #6c5a54;
+    --muted-text: #9d8a84;
+    --shadow-color: rgba(35, 27, 24, 0.08);
     --accent-color: #b1342b;
     --accent-gradient: #b1342b;
     --seal: #b1342b;
     --on-seal: #fff;
     --seal-soft: rgba(177, 52, 43, 0.10);
-    --rule: rgba(33, 28, 21, 0.14);
+    --rule: rgba(35, 27, 24, 0.14);
     --seal-shadow: rgba(177, 52, 43, 0.30);
     --seal-shadow-hover: rgba(177, 52, 43, 0.40);
 }
@@ -157,19 +157,19 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
     :root:not([data-theme="light"])[data-palette="xuanzhi"],
     :root:not([data-theme="light"]) [data-palette="xuanzhi"] {
         color-scheme: dark;
-        --bg-color: #16130d;
-        --text-color: #ece1cf;
-        --card-bg: #1f1a12;
-        --border-color: #342d20;
-        --secondary-text: #b3a78e;
-        --muted-text: #8a7e69;
+        --bg-color: #1a1211;
+        --text-color: #f0e1dd;
+        --card-bg: #241917;
+        --border-color: #3c2825;
+        --secondary-text: #c2aaa4;
+        --muted-text: #97817c;
         --shadow-color: rgba(0, 0, 0, 0.45);
         --accent-color: #d9543f;
         --accent-gradient: #d9543f;
         --seal: #d9543f;
         --on-seal: #16130d;
         --seal-soft: rgba(217, 84, 63, 0.16);
-        --rule: rgba(236, 225, 207, 0.16);
+        --rule: rgba(240, 225, 221, 0.16);
         --seal-shadow: rgba(217, 84, 63, 0.30);
         --seal-shadow-hover: rgba(217, 84, 63, 0.40);
     }
@@ -178,19 +178,19 @@ this build ends with the finish review, *             the verdict, DESIGN.md, an
 [data-theme="dark"][data-palette="xuanzhi"],
 [data-theme="dark"] [data-palette="xuanzhi"] {
     color-scheme: dark;
-    --bg-color: #16130d;
-    --text-color: #ece1cf;
-    --card-bg: #1f1a12;
-    --border-color: #342d20;
-    --secondary-text: #b3a78e;
-    --muted-text: #8a7e69;
+    --bg-color: #1a1211;
+    --text-color: #f0e1dd;
+    --card-bg: #241917;
+    --border-color: #3c2825;
+    --secondary-text: #c2aaa4;
+    --muted-text: #97817c;
     --shadow-color: rgba(0, 0, 0, 0.45);
     --accent-color: #d9543f;
     --accent-gradient: #d9543f;
     --seal: #d9543f;
     --on-seal: #16130d;
     --seal-soft: rgba(217, 84, 63, 0.16);
-    --rule: rgba(236, 225, 207, 0.16);
+    --rule: rgba(240, 225, 221, 0.16);
     --seal-shadow: rgba(217, 84, 63, 0.30);
     --seal-shadow-hover: rgba(217, 84, 63, 0.40);
 }
