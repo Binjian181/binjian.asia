@@ -241,6 +241,10 @@ python scripts/fetch_news.py     # 抓取 + 重建页面
 本地产物均已被 `.gitignore` 忽略，不会污染 `main` 分支。
 本地运行只写本地文件，不会推送任何分支——推送只发生在 Actions 里。
 
+> ⚠️ 如果需要本地手工组装并强制推送 `gh-pages`（例如只改了 CSS / 首页），务必先取回
+> `site-data` 最新数据并跑一次 `python scripts/rebuild_pages.py`，再执行 `build_site.py`。
+> 根目录的列表页是被忽略的本地产物，不重建就会用旧页面覆盖 Actions 刚生成的新列表页。
+
 ### 密钥配置
 
 仓库只需要一个 Secret（Settings → Secrets and variables → Actions）：
