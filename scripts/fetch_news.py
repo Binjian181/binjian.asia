@@ -432,8 +432,10 @@ def fetch_people_opinion():
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         }
         
-        # 人民网观点频道首页（主爬取源）
+        # 人民时评专栏列表（观点频道主列表自 2026-12-23 起漏掉时评文章，需单独抓）
+        # 放在最前，确保专栏文章优先进入配额
         base_urls = [
+            "http://opinion.people.com.cn/GB/8213/49160/49219/index.html",  # 人民时评专栏
             "http://opinion.people.com.cn/GB/159301/index.html",  # 观点频道第1页
         ]
         # 添加更多页（共爬取5页）
